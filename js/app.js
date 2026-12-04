@@ -849,6 +849,8 @@ const SHORTCUTS = {
   's': stop,
   'n': () => nextTrack(),
   'p': prevTrack,
+  'pagedown': () => nextTrack(), // 次の曲 (N と同じ)
+  'end': prevTrack,              // 前の曲 (P と同じ)
   'arrowright': (e) => seekBy(e.shiftKey ? SEEK_STEP_LARGE : SEEK_STEP),
   'arrowleft': (e) => seekBy(-(e.shiftKey ? SEEK_STEP_LARGE : SEEK_STEP)),
   'arrowup': () => setVolume(Number(volumeBar.value) + VOLUME_STEP),
