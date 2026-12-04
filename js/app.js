@@ -249,7 +249,7 @@ function stopVisualizer() {
   visualizer.getContext('2d').clearRect(0, 0, visualizer.width, visualizer.height);
 }
 
-// 音量スライダーの値 (0～200) を実際の出力に反映する
+// 音量スライダーの値 (0～300) を実際の出力に反映する
 function applyVolume() {
   const ratio = Number(volumeBar.value) / 100;
   volumeValue.textContent = `${volumeBar.value}%`;
@@ -820,9 +820,9 @@ function seekBy(seconds) {
   audio.currentTime = Math.min(Math.max(audio.currentTime + seconds, 0), audio.duration);
 }
 
-// 音量を指定値 (0～200%) に設定する
+// 音量を指定値 (0～最大値%) に設定する (最大値はスライダーの max 属性 = 300%)
 function setVolume(value) {
-  volumeBar.value = Math.min(Math.max(value, 0), 200);
+  volumeBar.value = Math.min(Math.max(value, 0), Number(volumeBar.max));
   applyVolume();
 }
 
