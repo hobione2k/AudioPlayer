@@ -846,6 +846,9 @@ function removeCurrentTrack() {
 const SHORTCUTS = {
   ' ': togglePlay,
   'k': togglePlay,
+  'enter': togglePlay,  // 再生 / 一時停止 (Space と同じ)
+  'insert': togglePlay, // 再生 / 一時停止 (Space と同じ)
+  'delete': togglePlay, // 再生 / 一時停止 (Space と同じ)
   's': stop,
   'n': () => nextTrack(),
   'p': prevTrack,
@@ -859,7 +862,7 @@ const SHORTCUTS = {
   ']': () => setSpeed(Number(speedBar.value) + SPEED_STEP),
   '[': () => setSpeed(Number(speedBar.value) - SPEED_STEP),
   'o': () => fileInput.click(),
-  'delete': removeCurrentTrack,
+  'backspace': removeCurrentTrack, // 選択中の曲を再生リストから削除
   'home': () => seekBy(-Infinity),
   't': toggleTheme, // テーマ切替 (theme.js で定義)
   'v': toggleVisualizer,
@@ -880,6 +883,8 @@ function shouldHandleShortcut(e) {
   }
   // ボタンにフォーカスがあるときの Space/Enter はボタンの押下を優先する
   if (el && el.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return false;
+  // リンクや開閉部分 (summary) にフォーカスがあるときの Enter は本来の操作 (リンク移動・開閉) を優先する
+  if (el && el.matches('a, summary') && e.key === 'Enter') return false;
   return true;
 }
 
